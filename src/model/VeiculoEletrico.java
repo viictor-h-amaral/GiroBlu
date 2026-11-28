@@ -1,11 +1,9 @@
 package model;
 
 import auxiliares.EstadoAtualVeiculo;
-import auxiliares.TipoOperacaoManutensivel;
 import exceptions.BateriaInsuficienteException;
 import exceptions.EstacaoLotadaException;
 import exceptions.ProblemaViagemException;
-import exceptions.VeiculoEmUsoException;
 
 public abstract class VeiculoEletrico extends Veiculo{
 
@@ -35,8 +33,10 @@ public abstract class VeiculoEletrico extends Veiculo{
         this.bateria = bateria;
     }
 
-    public void recarregarBateria(Administrador administrador) throws VeiculoEmUsoException{
-        enviarParaManutencao(administrador, TipoOperacaoManutensivel.CARREGAR_BATERIA);
+    public void recarregarBateria(){
+        if (getEstadoAtual() != EstadoAtualVeiculo.EM_MANUTENCAO) {
+            throw new IllegalStateException("O veículo deve estar em manutenção para carregar a bateria.");
+        }
         setBateria(100);
     }
 

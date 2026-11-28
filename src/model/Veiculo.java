@@ -6,12 +6,8 @@ import exceptions.VeiculoEmUsoException;
 import exceptions.VeiculoIndisponivelException;
 import exceptions.VeiculoNaoEmManutencaoException;
 import exceptions.VeiculoNaoEmViagemException;
-import repository.repositories.OperacaoManutensivelRepository;
-
-import java.io.IOException;
 
 import auxiliares.EstadoAtualVeiculo;
-import auxiliares.TipoOperacaoManutensivel;
 import contracts.Manutensivel;
 import contracts.Salvavel;
 
@@ -140,34 +136,18 @@ public abstract class Veiculo extends Salvavel implements Manutensivel {
     }
 
     @Override
-    public void enviarParaManutencao(Administrador administrador) throws VeiculoEmUsoException {
-        enviarParaManutencao(administrador, TipoOperacaoManutensivel.ENVIAR_MANUTENCAO);
-    }
-
-    protected void enviarParaManutencao(Administrador administrador, TipoOperacaoManutensivel tipoOperacao) throws VeiculoEmUsoException {
+    public void enviarParaManutencao() throws VeiculoEmUsoException {
         if (getEstadoAtual() != EstadoAtualVeiculo.DISPONIVEL) {
             throw new VeiculoEmUsoException();
         }
-
-        registrarOperacaoManutencao(administrador, tipoOperacao);
         setEstadoAtual(EstadoAtualVeiculo.EM_MANUTENCAO);
     }
 
-    private void registrarOperacaoManutencao(Administrador administrador, TipoOperacaoManutensivel tipoOperacao) {
-        var operacao = OperacaoManutensivel.criarOperacaoManutensivel(this, tipoOperacao, administrador);
-        try {
-            OperacaoManutensivelRepository.getInstance().insert(operacao);
-        } catch (IOException e) {
-            throw new IllegalStateException("Não foi possível registrar a operação de manutenção.", e);
-        }
-    }
-
     @Override
-    public void retornarManutencao(Administrador administrador) throws VeiculoNaoEmManutencaoException {
+    public void retornarManutencao() throws VeiculoNaoEmManutencaoException {
         if (getEstadoAtual() != EstadoAtualVeiculo.EM_MANUTENCAO) {
             throw new VeiculoNaoEmManutencaoException();
         }
-        registrarOperacaoManutencao(administrador, TipoOperacaoManutensivel.RETORNAR_MANUTENCAO);
         setEstadoAtual(EstadoAtualVeiculo.DISPONIVEL);
     }
 
