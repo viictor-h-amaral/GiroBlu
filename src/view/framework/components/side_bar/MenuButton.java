@@ -1,4 +1,4 @@
-package view.framework.components;
+package view.framework.components.side_bar;
 
 import javax.swing.JButton;
 import javax.swing.ImageIcon;

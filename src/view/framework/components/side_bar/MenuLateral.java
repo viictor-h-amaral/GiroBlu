@@ -1,4 +1,4 @@
-package view.framework.components;
+package view.framework.components.side_bar;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
