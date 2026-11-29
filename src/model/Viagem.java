@@ -121,7 +121,6 @@ public class Viagem extends Salvavel{
 
     private void retornarViagemVeiculo(Estacao estacao) throws VeiculoNaoEmViagemException, EstacaoLotadaException{
         getVeiculo().retornarViagem(estacao);
-        estacao.adicionarVeiculo(getVeiculo());
     }
 
     public int calcularMinutosViagem() {

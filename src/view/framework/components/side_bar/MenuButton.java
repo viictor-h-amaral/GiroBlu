@@ -16,7 +16,7 @@ public class MenuButton extends JButton {
             throw new IllegalArgumentException("Não foi possível carregar o ícone: " + iconPath);
         }
 
-        Image scaledImage = sourceIcon.getImage().getScaledInstance(72, 72, Image.SCALE_SMOOTH);
+        Image scaledImage = sourceIcon.getImage().getScaledInstance(58, 58, Image.SCALE_SMOOTH);
         setIcon(new ImageIcon(scaledImage));
         setFont(SystemFont.FONTE_BOTAO_MENU);
         setForeground(Paleta.BRANCO);

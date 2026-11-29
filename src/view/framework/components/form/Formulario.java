@@ -31,11 +31,16 @@ public abstract class Formulario<T extends Salvavel> extends JPanel {
     private final Set<FormTextField> camposSomenteLeitura = new HashSet<>();
     private final List<FormComboBox<?>> seletores = new ArrayList<>();
     private final List<FormButton> comandos = new ArrayList<>();
+    private final List<Runnable> listenersAlteracao = new ArrayList<>();
 
     protected T entidade;
     private EstadoFormulario estadoFormulario;
 
     public Formulario(String cabecalho, Repository<T> repository) {
+        this(cabecalho, repository, true);
+    }
+
+    protected Formulario(String cabecalho, Repository<T> repository, boolean incluirComandosPadrao) {
 
         this.repository = repository;
 
@@ -60,7 +65,9 @@ public abstract class Formulario<T extends Salvavel> extends JPanel {
         painelCampos.setOpaque(false);
         add(painelCampos, BorderLayout.CENTER);
 
-        criarComandosPadrao();
+        if (incluirComandosPadrao) {
+            criarComandosPadrao();
+        }
     }
 
     //#region [ENTIDADE]
@@ -81,6 +88,13 @@ public abstract class Formulario<T extends Salvavel> extends JPanel {
 
     protected void deletar(T entidade) throws Exception {
         repository.delete(entidade.getCodigo());
+    }
+
+    public void adicionarListenerAlteracao(Runnable listener) {
+        if (listener == null || listenersAlteracao.contains(listener)) {
+            throw new IllegalArgumentException("Listener de alteração não pode ser nulo ou repetido.");
+        }
+        listenersAlteracao.add(listener);
     }
 
     protected void limparCampos() {
@@ -116,13 +130,15 @@ public abstract class Formulario<T extends Salvavel> extends JPanel {
                 T novaEntidade = criarEntidade();
                 inserir(novaEntidade);
                 carregarEntidade(novaEntidade);
-                return;
+            } else {
+                aplicarCamposNaEntidade();
+                atualizar(entidade);
             }
-            aplicarCamposNaEntidade();
-            atualizar(entidade);
         } catch (Exception e) {
             mostrarErro("Erro ao salvar o registro.", e);
+            return;
         }
+        notificarAlteracao();
     }
 
     protected void deletarEntidade() {
@@ -135,7 +151,9 @@ public abstract class Formulario<T extends Salvavel> extends JPanel {
             limparFormulario();
         } catch (Exception e) {
             mostrarErro("Erro ao apagar o registro.", e);
+            return;
         }
+        notificarAlteracao();
     }
 
     //#endregion [ENTIDADE]
@@ -254,6 +272,12 @@ public abstract class Formulario<T extends Salvavel> extends JPanel {
 
     private void mostrarErro(String titulo, Exception e) {
         JOptionPane.showMessageDialog(this, e.getMessage(), titulo, JOptionPane.ERROR_MESSAGE);
+    }
+
+    protected final void notificarAlteracao() {
+        for (Runnable listener : listenersAlteracao) {
+            listener.run();
+        }
     }
 
     //#endregion [MONTAGEM]

@@ -95,7 +95,9 @@ public abstract class Veiculo extends Salvavel implements Manutensivel {
             getEstacao().retirarVeiculo(this);   
         }
         this.estacao = estacao;
-        estacao.adicionarVeiculo(this);
+        if (estacao != null) {
+            estacao.adicionarVeiculo(this);
+        }
     }
 
     public void alterarEstacao(Estacao novaEstacao) throws EstacaoLotadaException {

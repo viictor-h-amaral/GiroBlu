@@ -7,7 +7,11 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.event.ActionListener;
 import java.io.File;
+import java.util.EnumMap;
+import java.util.Map;
+
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -16,45 +20,51 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 import view.framework.system.Paleta;
 
-public class MenuLateral extends JFrame {
+public class MenuLateral extends JPanel {
 
-    public static void main(String[] args) {
-            MenuLateral menu = new MenuLateral();
-            menu.setVisible(true);
+    public enum ItemMenu {
+        ESTACOES,
+        VEICULOS,
+        VIAGENS,
+        CLIENTES,
+        ADMINISTRADORES
     }
+
+    private final Map<ItemMenu, MenuButton> botoes = new EnumMap<>(ItemMenu.class);
 
     public MenuLateral() {
-        super("GiroBlu");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setUndecorated(true);
-        setResizable(false);
-        setEstrutura();
-        setCores();
-        addMenuButtons();
+        setLayout(new BorderLayout());
+        setPreferredSize(new Dimension(100, 700));
+        setOpaque(true);
+        setBackground(Paleta.CINZA_ESCURO);
+        criarCabecalho();
+        criarBotoesMenu();
     }
 
-    private void setCores() {
-        getContentPane().setBackground(Paleta.CINZA_ESCURO);
+    public void adicionarActionListener(ItemMenu item, ActionListener listener) {
+        if (item == null || listener == null) {
+            throw new IllegalArgumentException("Opção do menu e listener são obrigatórios.");
+        }
+        MenuButton botao = botoes.get(item);
+        if (botao == null) {
+            throw new IllegalArgumentException("Opção de menu não encontrada: " + item);
+        }
+        botao.addActionListener(listener);
     }
 
-    private void setEstrutura() {
-        JPanel sidebar = new JPanel(new BorderLayout());
-        sidebar.setPreferredSize(new Dimension(150, 700));
-        setContentPane(sidebar);
-        setSize(150, 700);
-        setLocationRelativeTo(null);
-
-        JPanel header = new JPanel(new BorderLayout(8, 0));
+    private void criarCabecalho() {
+        JPanel header = new JPanel(new BorderLayout(4, 0));
         header.setBackground(Paleta.CINZA_ESCURO);
-        header.setBorder(BorderFactory.createEmptyBorder(10, 10, 8, 10));
-        header.setPreferredSize(new Dimension(139, 145));
+        header.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        header.setPreferredSize(new Dimension(100, 100));
 
         VerticalLabel brand = new VerticalLabel("GIROBLU");
         brand.setForeground(Paleta.BRANCO);
-        brand.setFont(new Font("Roboto", Font.BOLD, 18));
+        brand.setFont(new Font("Roboto", Font.BOLD, 14));
         header.add(brand, BorderLayout.WEST);
 
         ImageIcon javaIcon = new ImageIcon("resources" + File.separator + "imgs"
@@ -62,42 +72,54 @@ public class MenuLateral extends JFrame {
         if (javaIcon.getIconWidth() <= 0 || javaIcon.getIconHeight() <= 0) {
             throw new IllegalArgumentException("Não foi possível carregar o logo Java.");
         }
-        Image scaledJavaIcon = javaIcon.getImage().getScaledInstance(76, 76, Image.SCALE_SMOOTH);
+        Image scaledJavaIcon = javaIcon.getImage().getScaledInstance(56, 56, Image.SCALE_SMOOTH);
         JLabel javaLogo = new JLabel(new ImageIcon(scaledJavaIcon), SwingConstants.CENTER);
         header.add(javaLogo, BorderLayout.CENTER);
 
         add(header, BorderLayout.NORTH);
     }
 
-    private void addMenuButtons() {
-        JPanel buttons = new JPanel();
-        buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
-        buttons.setBackground(Paleta.CINZA_ESCURO);
-        buttons.setBorder(BorderFactory.createEmptyBorder(0, 5, 12, 5));
+    private void criarBotoesMenu() {
+        JPanel painelBotoes = new JPanel();
+        painelBotoes.setLayout(new BoxLayout(painelBotoes, BoxLayout.Y_AXIS));
+        painelBotoes.setBackground(Paleta.CINZA_ESCURO);
+        painelBotoes.setBorder(BorderFactory.createEmptyBorder(0, 4, 8, 4));
 
-        buttons.add(createMenuButton("ESTAÇÕES", "map-location-dot-solid_GREEN.png"));
-        buttons.add(Box.createVerticalGlue());
-        buttons.add(createMenuButton("VEÍCULOS", "bicycle-solid_GREEN.png"));
-        buttons.add(Box.createVerticalGlue());
-        buttons.add(createMenuButton("CLIENTES", "user-regular_GREEN.png"));
-        buttons.add(Box.createVerticalGlue());
-        buttons.add(createMenuButton("ADM", "users-gear-solid_GREEN.png"));
-        buttons.add(Box.createVerticalGlue());
+        adicionarBotao(painelBotoes, ItemMenu.ESTACOES, "ESTAÇÕES", "map-location-dot-solid_GREEN.png");
+        painelBotoes.add(Box.createVerticalGlue());
+        adicionarBotao(painelBotoes, ItemMenu.VEICULOS, "VEÍCULOS", "bicycle-solid_GREEN.png");
+        painelBotoes.add(Box.createVerticalGlue());
+        adicionarBotao(painelBotoes, ItemMenu.VIAGENS, "VIAGENS", "plane-departure-solid_GREEN.png");
+        painelBotoes.add(Box.createVerticalGlue());
+        adicionarBotao(painelBotoes, ItemMenu.CLIENTES, "CLIENTES", "user-regular_GREEN.png");
+        painelBotoes.add(Box.createVerticalGlue());
+        adicionarBotao(painelBotoes, ItemMenu.ADMINISTRADORES, "ADM", "users-gear-solid_GREEN.png");
 
-        add(buttons, BorderLayout.CENTER);
+        add(painelBotoes, BorderLayout.CENTER);
     }
 
-    private MenuButton createMenuButton(String label, String imageName) {
+    private void adicionarBotao(JPanel painel, ItemMenu item, String label, String imageName) {
         String iconPath = "resources" + File.separator + "imgs" + File.separator
                 + "menu" + File.separator + imageName;
-        MenuButton button = new MenuButton(label, iconPath);
-        button.setAlignmentX(CENTER_ALIGNMENT);
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 125));
-        button.setPreferredSize(new Dimension(138, 125));
-        return button;
+        MenuButton botao = new MenuButton(label, iconPath);
+        botao.setAlignmentX(CENTER_ALIGNMENT);
+        botao.setMaximumSize(new Dimension(Integer.MAX_VALUE, 110));
+        botao.setPreferredSize(new Dimension(92, 110));
+        botoes.put(item, botao);
+        painel.add(botao);
     }
 
-    //classe aninhada
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame janela = new JFrame("GiroBlu - Menu lateral");
+            janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            janela.setContentPane(new MenuLateral());
+            janela.pack();
+            janela.setLocationRelativeTo(null);
+            janela.setVisible(true);
+        });
+    }
+
     private static class VerticalLabel extends JLabel {
         private VerticalLabel(String text) {
             super(text, SwingConstants.CENTER);

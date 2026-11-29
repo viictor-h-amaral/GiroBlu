@@ -99,6 +99,11 @@ public class FormComboBox<T> extends JPanel {
         atualizarLargura();
     }
 
+    public void limparOpcoes() {
+        selecao.removeAllItems();
+        atualizarLargura();
+    }
+
     public T getOpcaoSelecionada() {
         return selecao.getItemAt(selecao.getSelectedIndex());
     }
