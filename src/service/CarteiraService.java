@@ -14,13 +14,13 @@ public class CarteiraService {
     public void realizarRecarga(Carteira carteira, double valor)
             throws ValorRecargaInvalidoException, IOException {
         validarCarteira(carteira);
-        carteira.adicionarSaldo(valor);
+        carteira.realizarRecarga(valor);
         registrarOperacao(carteira, TipoOperacaoCarteira.CREDITO, valor);
     }
 
     public void realizarPagamento(Carteira carteira, double valor) throws IOException {
         validarCarteira(carteira);
-        carteira.debitar(valor);
+        carteira.realizarPagamento(valor);
         registrarOperacao(carteira, TipoOperacaoCarteira.DEBITO, valor);
     }
 

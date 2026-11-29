@@ -16,12 +16,13 @@ import repository.repositories.VeiculoRepository;
 
 public class ManutensivelService {
 
-    public void enviar(Veiculo veiculo, Administrador administrador) throws VeiculoEmUsoException {
+    public void enviarParaManutencao(Veiculo veiculo, Administrador administrador) throws VeiculoEmUsoException {
         veiculo.enviarParaManutencao();
         registrarOperacao(veiculo, administrador, TipoOperacaoManutensivel.ENVIAR_MANUTENCAO);
     }
 
-    public void retornar(Veiculo veiculo, Administrador administrador) throws VeiculoNaoEmManutencaoException {
+    public void retornarManutencao(Veiculo veiculo, Administrador administrador)
+            throws VeiculoNaoEmManutencaoException {
         veiculo.retornarManutencao();
         registrarOperacao(veiculo, administrador, TipoOperacaoManutensivel.RETORNAR_MANUTENCAO);
     }
@@ -32,15 +33,18 @@ public class ManutensivelService {
         registrarOperacao(veiculo, administrador, TipoOperacaoManutensivel.CARREGAR_BATERIA);
     }
 
-    public void enviarTodosParaManutencao(List<? extends Veiculo> veiculos, Administrador administrador)
+    public void enviarTodosParaManutencao(List<Veiculo> veiculos, Administrador administrador)
             throws VeiculoEmUsoException {
         List<String> erros = new ArrayList<>();
         for (Veiculo veiculo : veiculos) {
             try {
-                enviar(veiculo, administrador);
+                enviarParaManutencao(veiculo, administrador);
             } catch (VeiculoEmUsoException e) {
                 erros.add("modelo: " + veiculo.getModelo() + ", código: " + veiculo.getCodigo());
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
+
         }
         if (!erros.isEmpty()) {
             throw new VeiculoEmUsoException("Os seguintes veículos não puderam ser enviados para manutenção: " + erros);
@@ -55,10 +59,8 @@ public class ManutensivelService {
             OperacaoManutensivelRepository.getInstance().insert(operacao);
         } catch (IOException e) {
             throw new IllegalStateException("Não foi possível registrar a operação de manutenção.", e);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
     }
-
 }
-
-
-

@@ -32,14 +32,14 @@ public class Carteira extends Salvavel{
         this.saldo = saldo;
     }
 
-    public void adicionarSaldo(double valor) throws ValorRecargaInvalidoException {
+    public void realizarRecarga(double valor) throws ValorRecargaInvalidoException {
         if (valor <= 0) {
             throw new ValorRecargaInvalidoException();
         }
         saldo += valor;
     }
 
-    public void debitar(double valor) {
+    public void realizarPagamento(double valor) {
         if (valor <= 0) {
             throw new IllegalArgumentException("O valor do pagamento deve ser positivo.");
         }

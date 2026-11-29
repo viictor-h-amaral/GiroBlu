@@ -17,9 +17,6 @@ import repository.repositories.ViagemRepository;
 public class ViagemService {
 
     public Viagem iniciarViagem(Cliente cliente, Veiculo veiculo) throws ProblemaViagemException, IOException {
-        validarObrigatorio(cliente, "O cliente");
-        validarObrigatorio(veiculo, "O veículo");
-
         Viagem viagem = Viagem.criarViagem(cliente, veiculo);
         ViagemRepository.getInstance().insert(viagem);
         return viagem;
@@ -27,8 +24,7 @@ public class ViagemService {
 
     public Viagem finalizarViagem(Viagem viagem, Estacao estacaoDestino) throws VeiculoNaoEmViagemException, EstacaoLotadaException,
             PeriodoInvalidoException, IOException {
-        validarObrigatorio(viagem, "A viagem");
-        validarObrigatorio(estacaoDestino, "A estação de destino");
+        validarViagem(viagem);
 
         viagem.finalizarViagem(estacaoDestino);
 
@@ -42,9 +38,9 @@ public class ViagemService {
         return viagem;
     }
 
-    private void validarObrigatorio(Object valor, String nome) {
-        if (valor == null) {
-            throw new IllegalArgumentException(nome + " não pode ser nulo.");
+    private void validarViagem(Viagem viagem) {
+        if (viagem == null) {
+            throw new IllegalArgumentException("Viagem não pode ser nula.");
         }
     }
 }
