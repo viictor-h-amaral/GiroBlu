@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import auxiliares.EstadoAtualVeiculo;
 import contracts.Salvavel;
 import exceptions.EstacaoLotadaException;
 
@@ -109,6 +110,12 @@ public class Estacao extends Salvavel {
             throw new IllegalStateException("O veículo não existe na estação " + getNome());
         }
         veiculos.remove(veiculo);
+    }
+
+    public List<Veiculo> listarVeiculosDisponiveis() {
+        return veiculos.stream()
+                .filter(veiculo -> veiculo.getEstadoAtual() == EstadoAtualVeiculo.DISPONIVEL)
+                .toList();
     }
 
 }
