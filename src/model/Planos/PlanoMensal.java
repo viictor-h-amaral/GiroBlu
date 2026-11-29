@@ -5,9 +5,10 @@ import model.Veiculo;
 public class PlanoMensal extends PlanoPago {
 
     public static final String NOME = "Plano Mensal";
+    public static final double MENSALIDADE = 34.90;
 
-    public static PlanoMensal criarPlanoMensal(double precoMensal) {
-        return new PlanoMensal(precoMensal);
+    public static PlanoMensal criarPlanoMensal(){
+        return new PlanoMensal(MENSALIDADE);
     }
 
     public static PlanoMensal carregarPlanoMensal(int codigo, double precoMensal) {

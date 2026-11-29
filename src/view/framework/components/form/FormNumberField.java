@@ -15,8 +15,8 @@ public class FormNumberField extends FormTextField {
     }
 
     public FormNumberField(String titulo, String conteudo, boolean integer) {
-        validarConteudo(conteudo);
         super(titulo, conteudo.trim());
+        validarConteudo(conteudo);
         this.valueTypeInteger = integer;
         setDocumentFilter(new FiltroNumerico());
     }
@@ -39,10 +39,11 @@ public class FormNumberField extends FormTextField {
         return valor;
     }
 
-    private static void validarConteudo(String conteudo) {
-        String valor = conteudo.trim();
-        if (!valor.matches("[0-9]*(?:[.,][0-9]*)?")) {
-            throw new IllegalArgumentException("O campo aceita apenas números e um separador decimal.");
+    private void validarConteudo(String conteudo) {
+        if (!numberFilter(conteudo.trim())) {
+            throw new IllegalArgumentException(this.valueTypeInteger ?
+                "O campo aceita apenas números."
+                : "O campo aceita apenas números e separador decimal.");
         }
     }
 
@@ -69,8 +70,8 @@ public class FormNumberField extends FormTextField {
 
     private boolean numberFilter(String valor) {
         if (valueTypeInteger) {
-            return valor.matches("[0-9]+");
+            return valor.matches("[0-9]+") || valor.isBlank();
         }
-        return valor.matches("[0-9]*(?:[.,][0-9]*)?");
+        return valor.matches("[0-9]*(?:[.,][0-9]*)?") || valor.isBlank();
     }
 }
