@@ -14,7 +14,6 @@ import auxiliares.EstadoAtualVeiculo;
 import auxiliares.TipoOperacaoManutensivel;
 import exceptions.BateriaInsuficienteException;
 import exceptions.EstacaoLotadaException;
-import exceptions.VeiculoEmUsoException;
 import exceptions.VeiculoIndisponivelException;
 import model.Administrador;
 import model.BicicletaMecanica;
