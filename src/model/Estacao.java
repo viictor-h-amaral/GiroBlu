@@ -3,10 +3,8 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-import contracts.Manutensivel;
 import contracts.Salvavel;
 import exceptions.EstacaoLotadaException;
-import exceptions.VeiculoEmUsoException;
 
 public class Estacao extends Salvavel {
 
@@ -113,23 +111,4 @@ public class Estacao extends Salvavel {
         veiculos.remove(veiculo);
     }
 
-    public void enviarVeiculosParaManutencao(ArrayList<Manutensivel> manutensiveis) throws VeiculoEmUsoException {
-        ArrayList<String> erros = new ArrayList<>();
-
-        for (Manutensivel manutensivel : manutensiveis) {
-            try {
-                manutensivel.enviarParaManutencao();
-            } catch (Exception e) {
-                if(manutensivel instanceof Veiculo){
-                    Veiculo veiculo = (Veiculo) manutensivel;
-                    erros.add(("\n modelo: " + veiculo.getModelo()
-                    + ", codigo: " + veiculo.getCodigo()));    
-                } 
-            }
-        }
-
-        if (!erros.isEmpty()) {
-            throw new VeiculoEmUsoException("Os seguintes veículos não podem ser enviados para manuteção: " + erros);
-        }
-    }
 }
