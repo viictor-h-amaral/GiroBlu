@@ -14,11 +14,11 @@ public class BicicletaEletrica extends VeiculoEletrico{
         return new BicicletaEletrica(estacao);
     }
 
-    public static BicicletaEletrica carregarBicicletaEletrica(int codigo, int bateria, Estacao estacao, EstadoAtualVeiculo estadoAtual){
+    public static BicicletaEletrica carregarBicicletaEletrica(int codigo, int bateria, Estacao estacao, EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException{
         return new BicicletaEletrica(codigo, bateria, estacao, estadoAtual);
     }
 
-    private BicicletaEletrica(int codigo, int bateria, Estacao estacao, EstadoAtualVeiculo estadoAtual){
+    private BicicletaEletrica(int codigo, int bateria, Estacao estacao, EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException{
         super(codigo, MODELO, VALOR_DESBLOQUEIO, VALOR_POR_MINUTO, bateria, CONSUMO_POR_MINUTO, estacao, estadoAtual);
     }
 
