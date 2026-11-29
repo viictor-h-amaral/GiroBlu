@@ -5,8 +5,8 @@ import exceptions.EstacaoLotadaException;
 
 public class PatineteEletrico extends VeiculoEletrico{
 
-    private static final double VALOR_DESBLOQUEIO = 3;
-    private static final double VALOR_POR_MINUTO = 0.4;
+    public static final double VALOR_DESBLOQUEIO = 3;
+    public static final double VALOR_POR_MINUTO = 0.4;
     private static final int CONSUMO_POR_MINUTO = 2;
     public static final String MODELO = "Patinete Elétrico";
 

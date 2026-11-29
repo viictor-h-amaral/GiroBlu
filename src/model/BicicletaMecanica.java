@@ -5,8 +5,8 @@ import exceptions.EstacaoLotadaException;
 
 public class BicicletaMecanica extends Veiculo{
 
-    private static final double VALOR_DESBLOQUEIO = 1;
-    private static final double VALOR_POR_MINUTO = 0.15;
+    public static final double VALOR_DESBLOQUEIO = 1;
+    public static final double VALOR_POR_MINUTO = 0.15;
     public static final String MODELO = "Bicicleta Mecânica";
 
     public static BicicletaMecanica criarBicicletaMecanica(Estacao estacao) throws EstacaoLotadaException{
