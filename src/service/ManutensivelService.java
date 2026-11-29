@@ -17,6 +17,7 @@ import repository.repositories.VeiculoRepository;
 public class ManutensivelService {
 
     public void enviarParaManutencao(Veiculo veiculo, Administrador administrador) throws VeiculoEmUsoException {
+        validarVeiculo(veiculo);
         veiculo.enviarParaManutencao();
         registrarOperacao(veiculo, administrador, TipoOperacaoManutensivel.ENVIAR_MANUTENCAO);
     }
@@ -61,6 +62,12 @@ public class ManutensivelService {
             throw new IllegalStateException("Não foi possível registrar a operação de manutenção.", e);
         } catch (Exception e) {
             System.out.println(e.getMessage());
+        }
+    }
+
+    private void validarVeiculo(Veiculo veiculo){
+        if (veiculo == null || veiculo.getCodigo() == null) {
+            throw new IllegalArgumentException("O veículo deve existir e estar salvo antes da operação.");
         }
     }
 }
