@@ -19,8 +19,7 @@ public abstract class Veiculo extends Salvavel implements Manutensivel {
     private double valorPorMinuto;
     private Estacao estacao;
 
-    protected Veiculo(int codigo, String modelo, double valorDesbloqueio, double valorPorMinuto, Estacao estacao,
-            EstadoAtualVeiculo estadoAtual) {
+    protected Veiculo(int codigo, String modelo, double valorDesbloqueio, double valorPorMinuto, Estacao estacao, EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException {
         super(codigo);
         setModelo(modelo);
         setEstadoAtual(estadoAtual);
@@ -88,11 +87,29 @@ public abstract class Veiculo extends Salvavel implements Manutensivel {
         return this.estacao;
     }
 
-    private void setEstacao(Estacao estacao) {
+    private void setEstacao(Estacao estacao) throws EstacaoLotadaException{
         if (estacao == null && estadoAtual != EstadoAtualVeiculo.EM_VIAGEM) {
             throw new IllegalArgumentException("Um veículo fora de viagem deve estar associado a uma estação.");
         }
+        if (getEstacao() != null) {
+            getEstacao().retirarVeiculo(this);   
+        }
         this.estacao = estacao;
+        estacao.adicionarVeiculo(this);
+    }
+
+    public void alterarEstacao(Estacao novaEstacao) throws EstacaoLotadaException {
+        if (this.estadoAtual != EstadoAtualVeiculo.DISPONIVEL || this.estacao == null) {
+            throw new IllegalStateException("Somente é possível trocar a estação do vículo caso este esteja disponível em uma estação.");
+        }
+        else if (novaEstacao == null) {
+            throw new IllegalArgumentException("A estação não pode ser nula.");
+        }
+        else if (this.estacao == novaEstacao) {
+            throw new IllegalArgumentException("Veículo já está na estação " + novaEstacao.getNome());
+        }
+
+        this.setEstacao(novaEstacao);
     }
 
     public void validarLiberarParaViagem() throws ProblemaViagemException {

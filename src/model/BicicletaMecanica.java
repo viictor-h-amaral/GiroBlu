@@ -13,7 +13,7 @@ public class BicicletaMecanica extends Veiculo{
         return new BicicletaMecanica(estacao);
     }
 
-    public static BicicletaMecanica carregarBicicletaMecanica(int codigo, Estacao estacao, EstadoAtualVeiculo estadoAtual){
+    public static BicicletaMecanica carregarBicicletaMecanica(int codigo, Estacao estacao, EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException{
         return new BicicletaMecanica(codigo, estacao, estadoAtual);
     }
 
@@ -21,7 +21,7 @@ public class BicicletaMecanica extends Veiculo{
         super(MODELO, VALOR_DESBLOQUEIO, VALOR_POR_MINUTO, estacao);
     }
 
-    private BicicletaMecanica(int codigo, Estacao estacao, EstadoAtualVeiculo estadoAtual){
+    private BicicletaMecanica(int codigo, Estacao estacao, EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException{
         super(codigo, MODELO, VALOR_DESBLOQUEIO, VALOR_POR_MINUTO, estacao, estadoAtual);
     }
 
