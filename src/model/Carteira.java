@@ -1,11 +1,7 @@
 package model;
 
-import java.io.IOException;
-
-import auxiliares.TipoOperacaoCarteira;
 import contracts.Salvavel;
 import exceptions.ValorRecargaInvalidoException;
-import repository.repositories.OperacaoCarteiraRepository;
 
 public class Carteira extends Salvavel{
 
@@ -36,21 +32,17 @@ public class Carteira extends Salvavel{
         this.saldo = saldo;
     }
 
-    public void realizarRecarga(double valor) throws ValorRecargaInvalidoException, IOException {
+    public void adicionarSaldo(double valor) throws ValorRecargaInvalidoException {
         if (valor <= 0) {
             throw new ValorRecargaInvalidoException();
         }
         saldo += valor;
-        var recarga = OperacaoCarteira.criarOperacaoCarteira(this, TipoOperacaoCarteira.CREDITO, valor);
-        OperacaoCarteiraRepository.getInstance().insert(recarga);
     }
 
-    public void realizarPagamento(double valor) throws IOException {
+    public void debitar(double valor) {
         if (valor <= 0) {
             throw new IllegalArgumentException("O valor do pagamento deve ser positivo.");
         }
         saldo -= valor;
-        var pagamento = OperacaoCarteira.criarOperacaoCarteira(this, TipoOperacaoCarteira.DEBITO, valor);
-        OperacaoCarteiraRepository.getInstance().insert(pagamento);
     }
 }
