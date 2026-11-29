@@ -39,8 +39,8 @@ public class ViagemService {
     }
 
     private void validarViagem(Viagem viagem) {
-        if (viagem == null) {
-            throw new IllegalArgumentException("Viagem não pode ser nula.");
+        if (viagem == null || viagem.getCodigo() == null) {
+            throw new IllegalArgumentException("Viagem não pode ser nula e deve estar salva no banco de dados.");
         }
     }
 }
