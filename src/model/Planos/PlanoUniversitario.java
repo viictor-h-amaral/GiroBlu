@@ -17,14 +17,14 @@ public class PlanoUniversitario extends PlanoGratuito {
 
     private PlanoUniversitario(String instituicao, int matricula) {
         super(NOME);
-        this.instituicao = instituicao;
-        this.matricula = matricula;
+        setInstituicao(instituicao);
+        setMatricula(matricula);
     }
 
     private PlanoUniversitario(int codigo, String instituicao, int matricula) {
         super(codigo, NOME);
-        this.instituicao = instituicao;
-        this.matricula = matricula;
+        setInstituicao(instituicao);
+        setMatricula(matricula);
     }
 
     private String instituicao;
