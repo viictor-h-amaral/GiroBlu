@@ -220,7 +220,7 @@ class ViagemTest {
 
         @Test
         @DisplayName("Caso 9 - inserindo uma viagem com Veículo em manutenção")
-        void veiculoEmManutencao() {
+        void veiculoEmManutencao() throws EstacaoLotadaException {
             Veiculo veiculo = BicicletaMecanica.carregarBicicletaMecanica(1, criarEstacaoSalva(),
                     EstadoAtualVeiculo.EM_MANUTENCAO);
             Cliente cliente = criarClienteSalvo(10.00, false);
@@ -232,7 +232,7 @@ class ViagemTest {
 
         @Test
         @DisplayName("Caso 10 - inserindo uma viagem com Veículo em uso")
-        void veiculoEmUso() {
+        void veiculoEmUso() throws EstacaoLotadaException {
             Veiculo veiculo = BicicletaMecanica.carregarBicicletaMecanica(1, null, EstadoAtualVeiculo.EM_VIAGEM);
             Cliente cliente = criarClienteSalvo(10.00, false);
 
@@ -243,7 +243,7 @@ class ViagemTest {
 
         @Test
         @DisplayName("Caso 11 - inserindo uma viagem com Veículo elétrico sem carga suficiente")
-        void veiculoEletricoSemCargaSuficiente() {
+        void veiculoEletricoSemCargaSuficiente() throws EstacaoLotadaException {
             Veiculo veiculo = BicicletaEletrica.carregarBicicletaEletrica(1, 19, criarEstacaoSalva(),
                     EstadoAtualVeiculo.DISPONIVEL);
             Cliente cliente = criarClienteSalvo(10.00, false);

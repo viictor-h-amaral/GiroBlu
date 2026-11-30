@@ -5,8 +5,8 @@ import exceptions.EstacaoLotadaException;
 
 public class BicicletaEletrica extends VeiculoEletrico{
 
-    private static final double VALOR_DESBLOQUEIO = 2;
-    private static final double VALOR_POR_MINUTO = 0.3;
+    public static final double VALOR_DESBLOQUEIO = 2;
+    public static final double VALOR_POR_MINUTO = 0.3;
     private static final int CONSUMO_POR_MINUTO = 1;
     public static final String MODELO = "Bicicleta Elétrica";
 
@@ -14,11 +14,11 @@ public class BicicletaEletrica extends VeiculoEletrico{
         return new BicicletaEletrica(estacao);
     }
 
-    public static BicicletaEletrica carregarBicicletaEletrica(int codigo, int bateria, Estacao estacao, EstadoAtualVeiculo estadoAtual){
+    public static BicicletaEletrica carregarBicicletaEletrica(int codigo, int bateria, Estacao estacao, EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException{
         return new BicicletaEletrica(codigo, bateria, estacao, estadoAtual);
     }
 
-    private BicicletaEletrica(int codigo, int bateria, Estacao estacao, EstadoAtualVeiculo estadoAtual){
+    private BicicletaEletrica(int codigo, int bateria, Estacao estacao, EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException{
         super(codigo, MODELO, VALOR_DESBLOQUEIO, VALOR_POR_MINUTO, bateria, CONSUMO_POR_MINUTO, estacao, estadoAtual);
     }
 

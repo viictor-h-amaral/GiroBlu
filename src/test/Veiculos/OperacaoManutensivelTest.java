@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 
 import auxiliares.EstadoAtualVeiculo;
 import auxiliares.TipoOperacaoManutensivel;
+import exceptions.EstacaoLotadaException;
 import model.Administrador;
 import model.BicicletaMecanica;
 import model.Estacao;
@@ -23,7 +24,7 @@ import model.Veiculo;
 
 class OperacaoManutensivelTest {
 
-    private Veiculo criarVeiculoSalvo() {
+    private Veiculo criarVeiculoSalvo() throws EstacaoLotadaException {
         Estacao estacao = Estacao.carregarEstacao(1, "teste", 10, "SC", "Blumenau", "Rua Paulo Zimmermann", 100);
         return BicicletaMecanica.carregarBicicletaMecanica(1, estacao, EstadoAtualVeiculo.DISPONIVEL);
     }
@@ -38,7 +39,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 1 - inserindo uma operação com Veículo válido")
-        void veiculoValido() {
+        void veiculoValido() throws EstacaoLotadaException {
             Veiculo veiculo = criarVeiculoSalvo();
             OperacaoManutensivel operacao = OperacaoManutensivel.criarOperacaoManutensivel(veiculo,
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, criarAdministradorSalvo());
@@ -48,7 +49,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 2 - inserindo uma operação com Tipo de Operação válido")
-        void tipoOperacaoValidoEnviarManutencao() {
+        void tipoOperacaoValidoEnviarManutencao() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = OperacaoManutensivel.criarOperacaoManutensivel(criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, criarAdministradorSalvo());
 
@@ -57,7 +58,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 3 - inserindo uma operação com Tipo de Operação válido")
-        void tipoOperacaoValidoRetornarManutencao() {
+        void tipoOperacaoValidoRetornarManutencao() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = OperacaoManutensivel.criarOperacaoManutensivel(criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.RETORNAR_MANUTENCAO, criarAdministradorSalvo());
 
@@ -66,7 +67,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 4 - inserindo uma operação com Tipo de Operação válido")
-        void tipoOperacaoValidoCarregarBateria() {
+        void tipoOperacaoValidoCarregarBateria() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = OperacaoManutensivel.criarOperacaoManutensivel(criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.CARREGAR_BATERIA, criarAdministradorSalvo());
 
@@ -75,7 +76,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 5 - inserindo uma operação com Administrador válido")
-        void administradorValido() {
+        void administradorValido() throws EstacaoLotadaException {
             Administrador administrador = criarAdministradorSalvo();
             OperacaoManutensivel operacao = OperacaoManutensivel.criarOperacaoManutensivel(criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, administrador);
@@ -85,7 +86,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 6 - inserindo uma operação com Data e Hora válidas")
-        void dataHoraValidas() {
+        void dataHoraValidas() throws EstacaoLotadaException {
             LocalDateTime antes = LocalDateTime.now();
             OperacaoManutensivel operacao = OperacaoManutensivel.criarOperacaoManutensivel(criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, criarAdministradorSalvo());
@@ -97,7 +98,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 7 - inserindo uma operação nova, ainda não salva")
-        void operacaoNovaSemCodigo() {
+        void operacaoNovaSemCodigo() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = OperacaoManutensivel.criarOperacaoManutensivel(criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, criarAdministradorSalvo());
 
@@ -166,7 +167,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 1 - inserindo um código válido")
-        void codigoValido() {
+        void codigoValido() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = carregarOperacaoManutensivel(1, criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, criarAdministradorSalvo(),
                     LocalDateTime.of(2026, 11, 20, 14, 30));
@@ -176,7 +177,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 2 - inserindo uma operação com Veículo válido")
-        void veiculoValido() {
+        void veiculoValido() throws EstacaoLotadaException {
             Veiculo veiculo = criarVeiculoSalvo();
             OperacaoManutensivel operacao = carregarOperacaoManutensivel(1, veiculo,
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, criarAdministradorSalvo(),
@@ -187,7 +188,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 3 - inserindo uma operação com Tipo de Operação válido")
-        void tipoOperacaoValidoEnviarManutencao() {
+        void tipoOperacaoValidoEnviarManutencao() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = carregarOperacaoManutensivel(1, criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, criarAdministradorSalvo(),
                     LocalDateTime.of(2026, 11, 20, 14, 30));
@@ -197,7 +198,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 4 - inserindo uma operação com Tipo de Operação válido")
-        void tipoOperacaoValidoRetornarManutencao() {
+        void tipoOperacaoValidoRetornarManutencao() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = carregarOperacaoManutensivel(1, criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.RETORNAR_MANUTENCAO, criarAdministradorSalvo(),
                     LocalDateTime.of(2026, 11, 20, 14, 30));
@@ -207,7 +208,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 5 - inserindo uma operação com Tipo de Operação válido")
-        void tipoOperacaoValidoCarregarBateria() {
+        void tipoOperacaoValidoCarregarBateria() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = carregarOperacaoManutensivel(1, criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.CARREGAR_BATERIA, criarAdministradorSalvo(),
                     LocalDateTime.of(2026, 11, 20, 14, 30));
@@ -217,7 +218,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 6 - inserindo uma operação com Administrador válido")
-        void administradorValido() {
+        void administradorValido() throws EstacaoLotadaException {
             Administrador administrador = criarAdministradorSalvo();
             OperacaoManutensivel operacao = carregarOperacaoManutensivel(1, criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, administrador,
@@ -228,7 +229,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 7 - inserindo uma operação com Data e Hora válidas")
-        void dataHoraValidas() {
+        void dataHoraValidas() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = carregarOperacaoManutensivel(1, criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, criarAdministradorSalvo(),
                     LocalDateTime.of(2026, 11, 20, 14, 30));
@@ -264,7 +265,7 @@ class OperacaoManutensivelTest {
 
         @Test
         @DisplayName("Caso 4 - tentar atribuir um novo código a um objeto já carregado")
-        void novoCodigoEmOperacaoCarregada() {
+        void novoCodigoEmOperacaoCarregada() throws EstacaoLotadaException {
             OperacaoManutensivel operacao = carregarOperacaoManutensivel(1, criarVeiculoSalvo(),
                     TipoOperacaoManutensivel.ENVIAR_MANUTENCAO, criarAdministradorSalvo(),
                     LocalDateTime.of(2026, 11, 20, 14, 30));

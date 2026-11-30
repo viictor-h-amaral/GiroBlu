@@ -16,7 +16,7 @@ public abstract class VeiculoEletrico extends Veiculo{
         setConsumoPorMinuto(consumoPorMinuto);
     }
 
-    protected VeiculoEletrico(int codigo, String modelo, double valorDesbloqueio, double valorPorMinuto, int bateria, int consumoPorMinuto, Estacao estacao, EstadoAtualVeiculo estadoAtual){
+    protected VeiculoEletrico(int codigo, String modelo, double valorDesbloqueio, double valorPorMinuto, int bateria, int consumoPorMinuto, Estacao estacao, EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException{
         super(codigo, modelo, valorDesbloqueio, valorPorMinuto, estacao, estadoAtual);
         setBateria(bateria);
         setConsumoPorMinuto(consumoPorMinuto);
@@ -39,7 +39,6 @@ public abstract class VeiculoEletrico extends Veiculo{
         }
         setBateria(100);
     }
-
 
     public int getConsumoPorMinuto(){
         return this.consumoPorMinuto;

@@ -103,7 +103,7 @@ class BicicletaMecanicaTest {
 
         @Test
         @DisplayName("Caso 1 - inserindo um código válido")
-        void codigoValido() {
+        void codigoValido() throws EstacaoLotadaException {
             BicicletaMecanica bicicleta = BicicletaMecanica.carregarBicicletaMecanica(1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -112,7 +112,7 @@ class BicicletaMecanicaTest {
 
         @Test
         @DisplayName("Caso 2 - inserindo uma bicicleta mecânica com Modelo válido")
-        void modeloValido() {
+        void modeloValido() throws EstacaoLotadaException {
             BicicletaMecanica bicicleta = BicicletaMecanica.carregarBicicletaMecanica(1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -121,7 +121,7 @@ class BicicletaMecanicaTest {
 
         @Test
         @DisplayName("Caso 3 - inserindo uma bicicleta mecânica com Estado Atual válido")
-        void estadoAtualValido() {
+        void estadoAtualValido() throws EstacaoLotadaException {
             BicicletaMecanica bicicleta = BicicletaMecanica.carregarBicicletaMecanica(1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.EM_MANUTENCAO);
 
@@ -130,7 +130,7 @@ class BicicletaMecanicaTest {
 
         @Test
         @DisplayName("Caso 4 - inserindo uma bicicleta mecânica com Valor Desbloqueio válido")
-        void valorDesbloqueioValido() {
+        void valorDesbloqueioValido() throws EstacaoLotadaException {
             BicicletaMecanica bicicleta = BicicletaMecanica.carregarBicicletaMecanica(1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -139,7 +139,7 @@ class BicicletaMecanicaTest {
 
         @Test
         @DisplayName("Caso 5 - inserindo uma bicicleta mecânica com Valor por Minuto válido")
-        void valorPorMinutoValido() {
+        void valorPorMinutoValido() throws EstacaoLotadaException {
             BicicletaMecanica bicicleta = BicicletaMecanica.carregarBicicletaMecanica(1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -148,7 +148,7 @@ class BicicletaMecanicaTest {
 
         @Test
         @DisplayName("Caso 6 - inserindo uma bicicleta mecânica com Estação válida")
-        void estacaoValida() {
+        void estacaoValida() throws EstacaoLotadaException {
             BicicletaMecanica bicicleta = BicicletaMecanica.carregarBicicletaMecanica(1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -157,7 +157,7 @@ class BicicletaMecanicaTest {
 
         @Test
         @DisplayName("Caso 7 - inserindo uma bicicleta mecânica em viagem sem Estação")
-        void bicicletaEmViagemSemEstacao() {
+        void bicicletaEmViagemSemEstacao() throws EstacaoLotadaException {
             BicicletaMecanica bicicleta = BicicletaMecanica.carregarBicicletaMecanica(1, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -188,7 +188,7 @@ class BicicletaMecanicaTest {
 
         @Test
         @DisplayName("Caso 3 - tentar atribuir um novo código a um objeto já carregado")
-        void novoCodigoEmBicicletaCarregada() {
+        void novoCodigoEmBicicletaCarregada() throws EstacaoLotadaException {
             BicicletaMecanica bicicleta = BicicletaMecanica.carregarBicicletaMecanica(1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
             assertThrows(IllegalArgumentException.class, () -> {
@@ -329,7 +329,7 @@ class BicicletaMecanicaTest {
         @DisplayName("Caso 1 - calculando a tarifa sem tempo de uso")
         void tarifaSemTempoDeUso() throws Exception {
             BicicletaMecanica bicicleta = BicicletaMecanica.criarBicicletaMecanica(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(0.00, plano.calcularTarifa(0, bicicleta));
         }
@@ -338,7 +338,7 @@ class BicicletaMecanicaTest {
         @DisplayName("Caso 2 - calculando a tarifa dentro dos 15 minutos gratuitos")
         void tarifaDentroDosFranquia() throws Exception {
             BicicletaMecanica bicicleta = BicicletaMecanica.criarBicicletaMecanica(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(0.00, plano.calcularTarifa(10, bicicleta));
         }
@@ -347,7 +347,7 @@ class BicicletaMecanicaTest {
         @DisplayName("Caso 3 - calculando a tarifa no limite dos 15 minutos gratuitos")
         void tarifaNoLimiteDaFranquia() throws Exception {
             BicicletaMecanica bicicleta = BicicletaMecanica.criarBicicletaMecanica(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(0.00, plano.calcularTarifa(15, bicicleta));
         }
@@ -356,7 +356,7 @@ class BicicletaMecanicaTest {
         @DisplayName("Caso 4 - calculando a tarifa com 1 minuto acima do limite gratuito")
         void tarifaUmMinutoAcimaDoLimite() throws Exception {
             BicicletaMecanica bicicleta = BicicletaMecanica.criarBicicletaMecanica(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(0.15, plano.calcularTarifa(16, bicicleta));
         }
@@ -365,7 +365,7 @@ class BicicletaMecanicaTest {
         @DisplayName("Caso 5 - calculando a tarifa com 30 minutos de uso")
         void tarifaTrintaMinutos() throws Exception {
             BicicletaMecanica bicicleta = BicicletaMecanica.criarBicicletaMecanica(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(2.25, plano.calcularTarifa(30, bicicleta));
         }
@@ -374,7 +374,7 @@ class BicicletaMecanicaTest {
         @DisplayName("Caso 6 - calculando a tarifa com 60 minutos de uso")
         void tarifaSessentaMinutos() throws Exception {
             BicicletaMecanica bicicleta = BicicletaMecanica.criarBicicletaMecanica(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(6.75, plano.calcularTarifa(60, bicicleta));
         }
@@ -383,7 +383,7 @@ class BicicletaMecanicaTest {
         @DisplayName("Caso 7 - calculando a tarifa com tempo de uso negativo")
         void tarifaTempoNegativo() throws Exception {
             BicicletaMecanica bicicleta = BicicletaMecanica.criarBicicletaMecanica(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertThrows(IllegalArgumentException.class,
                     () -> plano.calcularTarifa(-1, bicicleta));

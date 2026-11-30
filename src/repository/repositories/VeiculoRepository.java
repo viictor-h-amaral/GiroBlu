@@ -2,6 +2,7 @@ package repository.repositories;
 
 import java.io.IOException;
 
+import auxiliares.EstadoAtualVeiculo;
 import mapper.mappers.VeiculoCsvMapper;
 import model.Veiculo;
 import model.VeiculoEletrico;
@@ -57,5 +58,14 @@ public class VeiculoRepository extends Repository<Veiculo> {
             default:
                 throw new IllegalArgumentException("Campo informado é inválido! Informado: " + campo);
         }
+    }
+
+    @Override
+    public void delete(int codigo) throws IOException {
+        Veiculo veiculo = selectOne(codigo);
+        if (veiculo != null && veiculo.getEstadoAtual() == EstadoAtualVeiculo.EM_VIAGEM) {
+            throw new IOException("Não é possível apagar um veículo que está em viagem.");
+        }
+        super.delete(codigo);
     }
 }

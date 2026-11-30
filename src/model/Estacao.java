@@ -52,14 +52,21 @@ public class Estacao extends Salvavel {
     }
 
     public void setLimiteVagas(int limiteVagas){
-        if(limiteVagas <= 0){
+        if (limiteVagas <= 0) {
             throw new IllegalArgumentException("Limite de Vagas inválido. Deve ser maior que zero.");
+        } 
+        else if (quantidadeVeiculosEstacionados() > limiteVagas) {
+            throw new IllegalStateException("Limite de vagas desejado não pode ser menor que a quantidade atual de veículos estacionados. Estacionados: " + quantidadeVeiculosEstacionados());
         }
         this.limiteVagas = limiteVagas;
     }
 
-    public List<Veiculo> getVeiculos(){
+    public List<Veiculo> getVeiculos() {
         return veiculos;
+    }
+    
+    public int quantidadeVeiculosEstacionados() {
+        return getVeiculos().size();
     }
     
     public String getEstado(){
@@ -95,7 +102,7 @@ public class Estacao extends Salvavel {
     }
     
     public boolean isLotada(){
-        return veiculos.size() >= getLimiteVagas();
+        return quantidadeVeiculosEstacionados() >= getLimiteVagas();
     }
 
     public void adicionarVeiculo(Veiculo veiculo) throws EstacaoLotadaException{

@@ -75,10 +75,6 @@ public class VeiculoCsvMapper implements CsvMapper<Veiculo> {
                 throw new IOException("Tipo de veículo inválido: " + campos[COLUNA_MODELO]);
             }
 
-            if (estacao != null) {
-                estacao.adicionarVeiculo(veiculo);
-            }
-
             return veiculo;
 
         } catch (NumberFormatException e) {

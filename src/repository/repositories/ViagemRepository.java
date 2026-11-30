@@ -86,7 +86,6 @@ public class ViagemRepository extends Repository<Viagem>{
             try {
                 if (veiculo.getEstadoAtual() == EstadoAtualVeiculo.EM_VIAGEM) {
                     veiculo.retornarViagem(estacaoOrigem);
-                    estacaoOrigem.adicionarVeiculo(veiculo);
                 }
                 VeiculoRepository.getInstance().update(veiculo);
             } catch (Exception erroRollback) {

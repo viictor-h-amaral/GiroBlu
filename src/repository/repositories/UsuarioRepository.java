@@ -91,6 +91,9 @@ public class UsuarioRepository extends Repository<Usuario>{
     @Override
     public void delete(int codigo) throws IOException{
         var usuario = selectOne(codigo);
+        if (usuario instanceof Cliente && ((Cliente) usuario).isEmViagem()) {
+            throw new IOException("Não é possível apagar um cliente que está em viagem.");
+        }
         super.delete(codigo);
         
         if (!(usuario instanceof Cliente)){
