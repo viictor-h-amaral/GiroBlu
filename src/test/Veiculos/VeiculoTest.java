@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.nio.charset.MalformedInputException;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -18,6 +20,7 @@ import model.Administrador;
 import model.Estacao;
 import model.OperacaoManutensivel;
 import model.Veiculo;
+import service.ManutensivelService;
 
 class VeiculoTest {
 
@@ -119,7 +122,7 @@ class VeiculoTest {
     }
 
     private Veiculo carregarVeiculo(int codigo, String modelo, double valorDesbloqueio, double valorPorMinuto,
-            Estacao estacao, EstadoAtualVeiculo estadoAtual) {
+            Estacao estacao, EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException {
         return new Veiculo(codigo, modelo, valorDesbloqueio, valorPorMinuto, estacao, estadoAtual) {
         };
     }
@@ -130,7 +133,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 1 - inserindo um código válido")
-        void codigoValido() {
+        void codigoValido() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta Elétrica", 1.00, 0.15, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -139,7 +142,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 2 - inserindo um veículo com Modelo válido")
-        void modeloValido() {
+        void modeloValido() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta Elétrica", 1.00, 0.15, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -148,7 +151,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 3 - inserindo um veículo com Estado Atual válido")
-        void estadoAtualValido() {
+        void estadoAtualValido() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta Elétrica", 1.00, 0.15, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -157,7 +160,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 4 - inserindo um veículo com Valor Desbloqueio válido")
-        void valorDesbloqueioValido() {
+        void valorDesbloqueioValido() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta Elétrica", 1.00, 0.15, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -166,7 +169,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 5 - inserindo um veículo com Valor por Minuto válido")
-        void valorPorMinutoValido() {
+        void valorPorMinutoValido() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta Elétrica", 1.00, 0.15, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -175,7 +178,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 6 - inserindo um veículo com Estação válida")
-        void estacaoValida() {
+        void estacaoValida() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta Elétrica", 1.00, 0.15, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -184,7 +187,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 7 - inserindo um veículo em viagem sem Estação")
-        void veiculoEmViagemSemEstacao() {
+        void veiculoEmViagemSemEstacao() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta Elétrica", 1.00, 0.15, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -215,7 +218,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 3 - tentar carregar um objeto pela segunda vez")
-        void novoCodigoEmVeiculoCarregado() {
+        void novoCodigoEmVeiculoCarregado() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta Elétrica", 1.00, 0.15, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
             assertThrows(IllegalArgumentException.class, () -> {
@@ -300,7 +303,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 1 - veículo em viagem")
-        void veiculoEmViagem() {
+        void veiculoEmViagem() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta", 1.00, 0.15, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -312,7 +315,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 2 - veículo em manutenção")
-        void veiculoEmManutencao() {
+        void veiculoEmManutencao() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta", 1.00, 0.15, criarEstacaoTeste(),
                     EstadoAtualVeiculo.EM_MANUTENCAO);
 
@@ -390,9 +393,11 @@ class VeiculoTest {
         void veiculoNaoSalvo() throws Exception {
             Estacao estacao = criarEstacaoTeste();
             Veiculo veiculo = criarVeiculo("Bicicleta", 1.00, 0.15, estacao);
+            var veiculoService = new ManutensivelService();
+            var adm = Administrador.carregarAdministrador(1, "adm", "ADM@MAIL.COM", 123);
 
             assertThrows(IllegalArgumentException.class,
-                    () -> veiculo.enviarParaManutencao());
+                    () -> veiculoService.enviarParaManutencao(veiculo, adm));
             assertEquals(EstadoAtualVeiculo.DISPONIVEL, veiculo.getEstadoAtual());
         }
     }
@@ -440,7 +445,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 1 - Veículo tem Estado Atual EM_VIAGEM")
-        void veiculoEmViagem() {
+        void veiculoEmViagem() throws EstacaoLotadaException {
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta", 1.00, 0.15, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -451,7 +456,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 2 - Veículo tem Estado Atual DISPONIVEL")
-        void veiculoDisponivel() {
+        void veiculoDisponivel() throws EstacaoLotadaException {
             Estacao estacao = criarEstacaoTeste();
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta", 1.00, 0.15, estacao,
                     EstadoAtualVeiculo.DISPONIVEL);
@@ -485,7 +490,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 1 - veículo com Estado Atual DISPONIVEL")
-        void veiculoDisponivel() {
+        void veiculoDisponivel() throws EstacaoLotadaException {
             Estacao estacao = criarEstacaoTeste();
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta", 1.00, 0.15, estacao,
                     EstadoAtualVeiculo.DISPONIVEL);
@@ -497,7 +502,7 @@ class VeiculoTest {
 
         @Test
         @DisplayName("Caso 2 - veículo com Estado Atual EM_MANUTENCAO")
-        void veiculoEmManutencao() {
+        void veiculoEmManutencao() throws EstacaoLotadaException {
             Estacao estacao = criarEstacaoTeste();
             Veiculo veiculo = carregarVeiculo(1, "Bicicleta", 1.00, 0.15, estacao,
                     EstadoAtualVeiculo.EM_MANUTENCAO);

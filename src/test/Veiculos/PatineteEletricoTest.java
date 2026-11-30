@@ -120,7 +120,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 1 - inserindo um código válido")
-        void codigoValido() {
+        void codigoValido() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -129,7 +129,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 2 - inserindo um patinete elétrico com Modelo válido")
-        void modeloValido() {
+        void modeloValido() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -138,7 +138,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 3 - inserindo um patinete elétrico com Estado Atual válido")
-        void estadoAtualValido() {
+        void estadoAtualValido() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, criarEstacaoTeste(),
                     EstadoAtualVeiculo.EM_MANUTENCAO);
 
@@ -147,7 +147,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 4 - inserindo um patinete elétrico com Valor Desbloqueio válido")
-        void valorDesbloqueioValido() {
+        void valorDesbloqueioValido() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -156,7 +156,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 5 - inserindo um patinete elétrico com Valor por Minuto válido")
-        void valorPorMinutoValido() {
+        void valorPorMinutoValido() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -165,7 +165,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 6 - inserindo um patinete elétrico com Bateria válida")
-        void bateriaValida() {
+        void bateriaValida() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -174,7 +174,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 7 - inserindo um patinete elétrico com Bateria válida (limite mínimo)")
-        void bateriaValidaLimiteMinimo() {
+        void bateriaValidaLimiteMinimo() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 0, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -183,7 +183,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 8 - inserindo um patinete elétrico com Bateria válida (limite máximo)")
-        void bateriaValidaLimiteMaximo() {
+        void bateriaValidaLimiteMaximo() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 100, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -192,7 +192,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 9 - inserindo um patinete elétrico com Consumo por Minuto válido")
-        void consumoPorMinutoValido() {
+        void consumoPorMinutoValido() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -201,7 +201,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 10 - inserindo um patinete elétrico com Estação válida")
-        void estacaoValida() {
+        void estacaoValida() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -210,7 +210,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 11 - inserindo um patinete elétrico em viagem sem Estação")
-        void patineteEmViagemSemEstacao() {
+        void patineteEmViagemSemEstacao() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -241,7 +241,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 3 - tentar atribuir um novo código a um objeto já carregado")
-        void novoCodigoEmPatineteCarregado() {
+        void novoCodigoEmPatineteCarregado() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 50, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
             assertThrows(IllegalArgumentException.class, () -> {
@@ -294,7 +294,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 1 - calculando o consumo sem tempo de uso")
-        void consumoSemTempoDeUso() {
+        void consumoSemTempoDeUso() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 100, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -305,7 +305,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 2 - calculando o consumo de 1 minuto de uso")
-        void consumoUmMinuto() {
+        void consumoUmMinuto() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 100, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -316,7 +316,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 3 - calculando o consumo de 10 minutos de uso")
-        void consumoDezMinutos() {
+        void consumoDezMinutos() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 100, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -327,7 +327,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 4 - calculando o consumo de 25 minutos de uso")
-        void consumoVinteECincoMinutos() {
+        void consumoVinteECincoMinutos() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 100, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -338,7 +338,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 5 - calculando o consumo que descarrega a bateria exatamente")
-        void consumoDescarregaBateriaExatamente() {
+        void consumoDescarregaBateriaExatamente() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 100, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -349,7 +349,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 6 - calculando o consumo maior que a bateria restante")
-        void consumoMaiorQueaBateriaRestante() {
+        void consumoMaiorQueaBateriaRestante() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 100, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -365,7 +365,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 1 - calculando o consumo com tempo de uso negativo")
-        void consumoTempoNegativoUm() {
+        void consumoTempoNegativoUm() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 100, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -377,7 +377,7 @@ class PatineteEletricoTest {
 
         @Test
         @DisplayName("Caso 2 - calculando o consumo com tempo de uso negativo")
-        void consumoTempoNegativoTrinta() {
+        void consumoTempoNegativoTrinta() throws EstacaoLotadaException {
             PatineteEletrico patinete = PatineteEletrico.carregarPatineteEletrico(1, 100, null,
                     EstadoAtualVeiculo.EM_VIAGEM);
 
@@ -498,7 +498,7 @@ class PatineteEletricoTest {
         @DisplayName("Caso 1 - calculando a tarifa sem tempo de uso")
         void tarifaSemTempoDeUso() throws Exception {
             PatineteEletrico patinete = PatineteEletrico.criarPatineteEletrico(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(0.00, plano.calcularTarifa(0, patinete));
         }
@@ -507,7 +507,7 @@ class PatineteEletricoTest {
         @DisplayName("Caso 2 - calculando a tarifa dentro dos 15 minutos gratuitos")
         void tarifaDentroDosFranquia() throws Exception {
             PatineteEletrico patinete = PatineteEletrico.criarPatineteEletrico(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(0.00, plano.calcularTarifa(10, patinete));
         }
@@ -516,7 +516,7 @@ class PatineteEletricoTest {
         @DisplayName("Caso 3 - calculando a tarifa no limite dos 15 minutos gratuitos")
         void tarifaNoLimiteDaFranquia() throws Exception {
             PatineteEletrico patinete = PatineteEletrico.criarPatineteEletrico(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(0.00, plano.calcularTarifa(15, patinete));
         }
@@ -525,7 +525,7 @@ class PatineteEletricoTest {
         @DisplayName("Caso 4 - calculando a tarifa com 1 minuto acima do limite gratuito")
         void tarifaUmMinutoAcimaDoLimite() throws Exception {
             PatineteEletrico patinete = PatineteEletrico.criarPatineteEletrico(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(0.40, plano.calcularTarifa(16, patinete));
         }
@@ -534,7 +534,7 @@ class PatineteEletricoTest {
         @DisplayName("Caso 5 - calculando a tarifa com 30 minutos de uso")
         void tarifaTrintaMinutos() throws Exception {
             PatineteEletrico patinete = PatineteEletrico.criarPatineteEletrico(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(6.00, plano.calcularTarifa(30, patinete));
         }
@@ -543,7 +543,7 @@ class PatineteEletricoTest {
         @DisplayName("Caso 6 - calculando a tarifa com 60 minutos de uso")
         void tarifaSessentaMinutos() throws Exception {
             PatineteEletrico patinete = PatineteEletrico.criarPatineteEletrico(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertEquals(18.00, plano.calcularTarifa(60, patinete));
         }
@@ -552,7 +552,7 @@ class PatineteEletricoTest {
         @DisplayName("Caso 7 - calculando a tarifa com tempo de uso negativo")
         void tarifaTempoNegativo() throws Exception {
             PatineteEletrico patinete = PatineteEletrico.criarPatineteEletrico(criarEstacaoTeste());
-            PlanoMensal plano = PlanoMensal.criarPlanoMensal(29.90);
+            PlanoMensal plano = PlanoMensal.criarPlanoMensal();
 
             assertThrows(IllegalArgumentException.class,
                     () -> plano.calcularTarifa(-1, patinete));

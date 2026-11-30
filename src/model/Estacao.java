@@ -61,7 +61,7 @@ public class Estacao extends Salvavel {
         this.limiteVagas = limiteVagas;
     }
 
-    private List<Veiculo> getVeiculos() {
+    public List<Veiculo> getVeiculos() {
         return veiculos;
     }
     

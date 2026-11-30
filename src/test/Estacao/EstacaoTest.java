@@ -676,7 +676,7 @@ class EstacaoTest {
 
         @Test
         @DisplayName("Caso 1 - Enviando um veículo em uso")
-        void enviandoVeiculoEmUso() {
+        void enviandoVeiculoEmUso() throws EstacaoLotadaException {
             Veiculo veiculo = BicicletaMecanica.carregarBicicletaMecanica(1, null, EstadoAtualVeiculo.EM_VIAGEM);
 
             assertThrows(VeiculoEmUsoException.class,
@@ -702,7 +702,7 @@ class EstacaoTest {
 
         @Test
         @DisplayName("Caso 3 - Enviando veículos em uso")
-        void enviandoVariosVeiculosEmUso() {
+        void enviandoVariosVeiculosEmUso() throws EstacaoLotadaException {
             Veiculo v1 = BicicletaMecanica.carregarBicicletaMecanica(1, null, EstadoAtualVeiculo.EM_VIAGEM);
             Veiculo v2 = BicicletaMecanica.carregarBicicletaMecanica(2, null, EstadoAtualVeiculo.EM_VIAGEM);
 

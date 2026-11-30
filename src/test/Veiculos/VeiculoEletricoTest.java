@@ -136,7 +136,7 @@ class VeiculoEletricoTest {
     }
 
     private VeiculoEletrico carregarVeiculoEletrico(int codigo, int bateria, int consumoPorMinuto, Estacao estacao,
-            EstadoAtualVeiculo estadoAtual) {
+            EstadoAtualVeiculo estadoAtual) throws EstacaoLotadaException {
         return new VeiculoEletrico(codigo, "Bicicleta Elétrica", 2.00, 0.30, bateria, consumoPorMinuto, estacao,
                 estadoAtual) {
         };
@@ -148,7 +148,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 1 - inserindo um código válido")
-        void codigoValido() {
+        void codigoValido() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 50, 1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -157,7 +157,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 2 - inserindo um veículo elétrico com Bateria válida")
-        void bateriaValida() {
+        void bateriaValida() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 50, 1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -166,7 +166,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 3 - inserindo um veículo elétrico com Bateria válida (limite mínimo)")
-        void bateriaValidaLimiteMinimo() {
+        void bateriaValidaLimiteMinimo() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 0, 1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -175,7 +175,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 4 - inserindo um veículo elétrico com Bateria válida (limite máximo)")
-        void bateriaValidaLimiteMaximo() {
+        void bateriaValidaLimiteMaximo() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 100, 1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -184,7 +184,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 5 - inserindo um veículo elétrico com Consumo por Minuto válido")
-        void consumoPorMinutoValido() {
+        void consumoPorMinutoValido() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 50, 1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -193,7 +193,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 6 - inserindo um veículo elétrico com Estado Atual válido")
-        void estadoAtualValido() {
+        void estadoAtualValido() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 50, 1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.EM_MANUTENCAO);
 
@@ -202,7 +202,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 7 - inserindo um veículo elétrico em viagem sem Estação")
-        void veiculoEmViagemSemEstacao() {
+        void veiculoEmViagemSemEstacao() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 50, 1, null, EstadoAtualVeiculo.EM_VIAGEM);
 
             assertEquals(EstadoAtualVeiculo.EM_VIAGEM, veiculo.getEstadoAtual());
@@ -211,7 +211,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 8 - inserindo um veículo elétrico com Estação válida")
-        void estacaoValida() {
+        void estacaoValida() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 50, 1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
 
@@ -239,7 +239,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 3 - tentar atribuir um novo código a um objeto já carregado")
-        void novoCodigoEmVeiculoCarregado() {
+        void novoCodigoEmVeiculoCarregado() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 50, 1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.DISPONIVEL);
             assertThrows(IllegalArgumentException.class, () -> {
@@ -368,7 +368,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 3 - Veículo elétrico EM_VIAGEM com bateria abaixo do mínimo")
-        void veiculoEmViagemBateriaAbaixoDoMinimo() {
+        void veiculoEmViagemBateriaAbaixoDoMinimo() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 10, 1, null, EstadoAtualVeiculo.EM_VIAGEM);
 
             assertThrows(VeiculoIndisponivelException.class,
@@ -379,7 +379,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 4 - Veículo elétrico EM_MANUTENCAO com bateria abaixo do mínimo")
-        void veiculoEmManutencaoBateriaAbaixoDoMinimo() {
+        void veiculoEmManutencaoBateriaAbaixoDoMinimo() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 10, 1, criarEstacaoTeste(),
                     EstadoAtualVeiculo.EM_MANUTENCAO);
 
@@ -449,7 +449,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 5 - Veículo elétrico EM_VIAGEM")
-        void veiculoEmViagem() {
+        void veiculoEmViagem() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 50, 1, null, EstadoAtualVeiculo.EM_VIAGEM);
 
             assertThrows(IllegalStateException.class,
@@ -466,7 +466,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 1 - Consumo maior que a bateria restante")
-        void consumoMaiorQueaBateriaRestante() {
+        void consumoMaiorQueaBateriaRestante() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 20, 1, null, EstadoAtualVeiculo.EM_VIAGEM);
 
             veiculo.calcularBateria(30);
@@ -476,7 +476,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 2 - Consumo exatamente igual à bateria restante")
-        void consumoExatamenteIgualABateriaRestante() {
+        void consumoExatamenteIgualABateriaRestante() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 20, 1, null, EstadoAtualVeiculo.EM_VIAGEM);
 
             veiculo.calcularBateria(20);
@@ -486,7 +486,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 3 - Consumo menor que a bateria restante")
-        void consumoMenorQueaBateriaRestante() {
+        void consumoMenorQueaBateriaRestante() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 100, 1, null, EstadoAtualVeiculo.EM_VIAGEM);
 
             veiculo.calcularBateria(30);
@@ -496,7 +496,7 @@ class VeiculoEletricoTest {
 
         @Test
         @DisplayName("Caso 4 - Tempo de uso inválido")
-        void tempoDeUsoInvalido() {
+        void tempoDeUsoInvalido() throws EstacaoLotadaException {
             VeiculoEletrico veiculo = carregarVeiculoEletrico(1, 50, 1, null, EstadoAtualVeiculo.EM_VIAGEM);
 
             assertThrows(IllegalArgumentException.class,

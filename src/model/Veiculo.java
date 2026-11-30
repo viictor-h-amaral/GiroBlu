@@ -36,7 +36,6 @@ public abstract class Veiculo extends Salvavel implements Manutensivel {
         setValorDesbloqueio(valorDesbloqueio);
         setValorPorMinuto(valorPorMinuto);
         setEstacao(estacao);
-        estacao.adicionarVeiculo(this);
     }
 
     public String getModelo() {
