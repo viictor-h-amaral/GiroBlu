@@ -6,11 +6,11 @@ public class PlanoMensal extends PlanoPago {
 
     public static final String NOME = "Plano Mensal";
 
-    public static PlanoMensal criarPlanoMensal(double precoMensal){
+    public static PlanoMensal criarPlanoMensal(double precoMensal) {
         return new PlanoMensal(precoMensal);
     }
 
-    public static PlanoMensal carregarPlanoMensal(int codigo, double precoMensal){
+    public static PlanoMensal carregarPlanoMensal(int codigo, double precoMensal) {
         return new PlanoMensal(codigo, precoMensal);
     }
 
@@ -29,7 +29,12 @@ public class PlanoMensal extends PlanoPago {
 
     @Override
     public double calcularTarifa(int minutos, Veiculo veiculo) {
-        if (minutos <= 15){
+        if (minutos < 0) {
+            throw new IllegalArgumentException(
+                    "Tempo de uso inválido. Deve ser maior ou igual a zero.");
+        }
+
+        if (minutos <= 15) {
             return 0.0;
         }
         return veiculo.calcularValorPorTempoDeUso(minutos - 15);

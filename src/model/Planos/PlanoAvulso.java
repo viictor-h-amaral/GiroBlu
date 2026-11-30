@@ -6,11 +6,11 @@ public class PlanoAvulso extends PlanoGratuito {
 
     public static final String NOME = "Plano Avulso";
 
-    public static PlanoAvulso criarPlanoAvulso(){
+    public static PlanoAvulso criarPlanoAvulso() {
         return new PlanoAvulso();
     }
 
-    public static PlanoAvulso carregarPlanoAvulso(int codigo){
+    public static PlanoAvulso carregarPlanoAvulso(int codigo) {
         return new PlanoAvulso(codigo);
     }
 
@@ -18,12 +18,16 @@ public class PlanoAvulso extends PlanoGratuito {
         super(codigo, NOME);
     }
 
-    private PlanoAvulso(){
+    private PlanoAvulso() {
         super(NOME);
     }
 
     @Override
     public double calcularTarifa(int minutos, Veiculo veiculo) {
+        if (minutos < 0) {
+            throw new IllegalArgumentException(
+                    "Tempo de uso inválido. Deve ser maior ou igual a zero.");
+        }
         return veiculo.calcularValorTotal(minutos);
     }
 }
