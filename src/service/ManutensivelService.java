@@ -61,7 +61,7 @@ public class ManutensivelService {
         } catch (IOException e) {
             throw new IllegalStateException("Não foi possível registrar a operação de manutenção.", e);
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            throw new IllegalStateException("Não foi possível registrar a operação de manutenção.", e);
         }
     }
 

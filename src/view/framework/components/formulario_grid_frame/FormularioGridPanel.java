@@ -49,7 +49,7 @@ public class FormularioGridPanel<T extends Salvavel> extends JPanel {
         }
     }
 
-    private void atualizarGrid() {
+    public void atualizarGrid() {
         try {
             grid.atualizar();
         } catch (IOException erro) {

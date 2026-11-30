@@ -270,7 +270,7 @@ public abstract class Formulario<T extends Salvavel> extends JPanel {
         });
     }
 
-    private void mostrarErro(String titulo, Exception e) {
+    protected void mostrarErro(String titulo, Exception e) {
         JOptionPane.showMessageDialog(this, e.getMessage(), titulo, JOptionPane.ERROR_MESSAGE);
     }
 

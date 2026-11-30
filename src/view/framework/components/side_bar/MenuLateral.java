@@ -38,7 +38,7 @@ public class MenuLateral extends JPanel {
 
     public MenuLateral() {
         setLayout(new BorderLayout());
-        setPreferredSize(new Dimension(100, 700));
+        setPreferredSize(new Dimension(190, 700));
         setOpaque(true);
         setBackground(Paleta.CINZA_ESCURO);
         criarCabecalho();
@@ -60,7 +60,7 @@ public class MenuLateral extends JPanel {
         JPanel header = new JPanel(new BorderLayout(4, 0));
         header.setBackground(Paleta.CINZA_ESCURO);
         header.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
-        header.setPreferredSize(new Dimension(100, 100));
+        header.setPreferredSize(new Dimension(190, 100));
 
         VerticalLabel brand = new VerticalLabel("GIROBLU");
         brand.setForeground(Paleta.BRANCO);
@@ -93,7 +93,7 @@ public class MenuLateral extends JPanel {
         painelBotoes.add(Box.createVerticalGlue());
         adicionarBotao(painelBotoes, ItemMenu.CLIENTES, "CLIENTES", "user-regular_GREEN.png");
         painelBotoes.add(Box.createVerticalGlue());
-        adicionarBotao(painelBotoes, ItemMenu.ADMINISTRADORES, "ADM", "users-gear-solid_GREEN.png");
+        adicionarBotao(painelBotoes, ItemMenu.ADMINISTRADORES, "ADMINISTRADORES", "users-gear-solid_GREEN.png");
 
         add(painelBotoes, BorderLayout.CENTER);
     }
@@ -104,7 +104,7 @@ public class MenuLateral extends JPanel {
         MenuButton botao = new MenuButton(label, iconPath);
         botao.setAlignmentX(CENTER_ALIGNMENT);
         botao.setMaximumSize(new Dimension(Integer.MAX_VALUE, 110));
-        botao.setPreferredSize(new Dimension(92, 110));
+        botao.setPreferredSize(new Dimension(180, 110));
         botoes.put(item, botao);
         painel.add(botao);
     }

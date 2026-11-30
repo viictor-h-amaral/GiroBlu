@@ -14,7 +14,7 @@ public class ClientesGrid extends Grid<Usuario> {
 
     public ClientesGrid() throws IOException {
         super("CLIENTES", UsuarioRepository.getInstance(),
-                "Código", "Nome", "Email", "CPF", "Plano", "Saldo carteira");
+                "Código", "Nome", "Email", "CPF", "Plano", "Saldo carteira", "Situação da viagem");
         atualizar();
     }
 
@@ -38,7 +38,8 @@ public class ClientesGrid extends Grid<Usuario> {
                 cliente.getEmail(),
                 cliente.getCpf(),
                 cliente.getPlano().getNome(),
-                formatoMoeda.format(cliente.getCarteira().getSaldo())
+                formatoMoeda.format(cliente.getCarteira().getSaldo()),
+                cliente.isEmViagem() ? "Em viagem" : "Disponível"
         };
     }
 }

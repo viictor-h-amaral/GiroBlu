@@ -15,6 +15,7 @@ import view.frames.ClientesFrame;
 import view.frames.EstacoesFrame;
 import view.frames.VeiculosFrame;
 import view.frames.ViagensFrame;
+import view.framework.components.formulario_grid_frame.FormularioGridPanel;
 import view.framework.components.side_bar.MenuLateral;
 import view.framework.components.side_bar.MenuLateral.ItemMenu;
 
@@ -33,11 +34,16 @@ public class App extends JFrame {
         super("GiroBlu");
 
         MenuLateral menuLateral = new MenuLateral();
-        painelTelas.add(VeiculosFrame.criarPainel(), CARD_VEICULOS);
-        painelTelas.add(EstacoesFrame.criarPainel(), CARD_ESTACOES);
-        painelTelas.add(ViagensFrame.criarPainel(), CARD_VIAGENS);
-        painelTelas.add(ClientesFrame.criarPainel(), CARD_CLIENTES);
-        painelTelas.add(AdministradoresFrame.criarPainel(), CARD_ADMINISTRADORES);
+        FormularioGridPanel<?> painelVeiculos = VeiculosFrame.criarPainel();
+        FormularioGridPanel<?> painelEstacoes = EstacoesFrame.criarPainel();
+        FormularioGridPanel<?> painelViagens = ViagensFrame.criarPainel();
+        FormularioGridPanel<?> painelClientes = ClientesFrame.criarPainel();
+        FormularioGridPanel<?> painelAdministradores = AdministradoresFrame.criarPainel();
+        painelTelas.add(painelVeiculos, CARD_VEICULOS);
+        painelTelas.add(painelEstacoes, CARD_ESTACOES);
+        painelTelas.add(painelViagens, CARD_VIAGENS);
+        painelTelas.add(painelClientes, CARD_CLIENTES);
+        painelTelas.add(painelAdministradores, CARD_ADMINISTRADORES);
 
         JPanel painelPrincipal = new JPanel(new BorderLayout());
         painelPrincipal.add(menuLateral, BorderLayout.WEST);
@@ -45,21 +51,26 @@ public class App extends JFrame {
         setContentPane(painelPrincipal);
 
         menuLateral.adicionarActionListener(ItemMenu.VEICULOS,
-                evento -> cardLayout.show(painelTelas, CARD_VEICULOS));
+                evento -> mostrarTela(CARD_VEICULOS, painelVeiculos));
         menuLateral.adicionarActionListener(ItemMenu.ESTACOES,
-                evento -> cardLayout.show(painelTelas, CARD_ESTACOES));
+                evento -> mostrarTela(CARD_ESTACOES, painelEstacoes));
         menuLateral.adicionarActionListener(ItemMenu.VIAGENS,
-                evento -> cardLayout.show(painelTelas, CARD_VIAGENS));
+                evento -> mostrarTela(CARD_VIAGENS, painelViagens));
         menuLateral.adicionarActionListener(ItemMenu.CLIENTES,
-                evento -> cardLayout.show(painelTelas, CARD_CLIENTES));
+                evento -> mostrarTela(CARD_CLIENTES, painelClientes));
         menuLateral.adicionarActionListener(ItemMenu.ADMINISTRADORES,
-                evento -> cardLayout.show(painelTelas, CARD_ADMINISTRADORES));
+                evento -> mostrarTela(CARD_ADMINISTRADORES, painelAdministradores));
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(900, 600));
         setSize(1200, 850);
         setLocationRelativeTo(null);
         cardLayout.show(painelTelas, CARD_VEICULOS);
+    }
+
+    private void mostrarTela(String nomeCard, FormularioGridPanel<?> painel) {
+        painel.atualizarGrid();
+        cardLayout.show(painelTelas, nomeCard);
     }
 
     public static void main(String[] args) {

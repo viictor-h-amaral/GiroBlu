@@ -1,25 +1,37 @@
 package view.formularios;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+
+import javax.swing.JOptionPane;
 
 import auxiliares.EstadoAtualVeiculo;
 import auxiliares.TipoVeiculo;
 
 import exceptions.EstacaoLotadaException;
+import exceptions.VeiculoEmUsoException;
+import exceptions.VeiculoNaoEmManutencaoException;
 
+import model.Administrador;
 import model.BicicletaEletrica;
 import model.BicicletaMecanica;
 import model.Estacao;
 import model.PatineteEletrico;
+import model.Usuario;
 import model.Veiculo;
 import model.VeiculoEletrico;
 
 import repository.repositories.EstacaoRepository;
+import repository.repositories.UsuarioRepository;
 import repository.repositories.VeiculoRepository;
 
+import service.ManutensivelService;
+
 import view.framework.components.form.FormComboBox;
+import view.framework.components.form.FormButton;
 import view.framework.components.form.FormNumberField;
 import view.framework.components.form.FormTextField;
 import view.framework.components.form.Formulario;
@@ -35,6 +47,8 @@ public class VeiculoFormulario extends Formulario<Veiculo> {
     private final FormNumberField txtBateria = new FormNumberField("Bateria (%)",true);
     private final FormComboBox<TipoVeiculo> cmbTipoVeiculo = new FormComboBox<>("Modelo");
     private final FormComboBox<String> cmbEstacao = new FormComboBox<>("Estação");
+    private final FormButton botaoEnviarManutencao = new FormButton("Enviar para manutenção");
+    private final FormButton botaoRetornarManutencao = new FormButton("Retornar da manutenção");
 
     public static void main(String[] args) {
         abrirJanela("GiroBlu - Veículos", VeiculoFormulario::new);
@@ -46,6 +60,7 @@ public class VeiculoFormulario extends Formulario<Veiculo> {
         configurarTiposVeiculos();
         carregarEstacoes();
         carregarCampos();
+        configurarComandosManutencao();
     }
 
     private void carregarCampos() {
@@ -79,12 +94,14 @@ public class VeiculoFormulario extends Formulario<Veiculo> {
     protected void limparCampos() {
         super.limparCampos();
         atualizarCamposEspecificosTipoVeiculo();
+        atualizarComandosManutencao();
     }
 
     @Override
     public void carregarEntidade(Veiculo entidade) {
         super.carregarEntidade(entidade);
         atualizarEdicaoSeletores();
+        atualizarComandosManutencao();
     }
 
     @Override
@@ -147,6 +164,77 @@ public class VeiculoFormulario extends Formulario<Veiculo> {
             estacoesPorRotulo.put(rotulo, estacao);
             cmbEstacao.adicionarOpcao(rotulo);
         }
+    }
+
+    private void configurarComandosManutencao() {
+        botaoEnviarManutencao.addActionListener(evento -> executarOperacaoManutencao(true));
+        botaoRetornarManutencao.addActionListener(evento -> executarOperacaoManutencao(false));
+        adicionarComando(botaoEnviarManutencao);
+        adicionarComando(botaoRetornarManutencao);
+        atualizarComandosManutencao();
+    }
+
+    private void atualizarComandosManutencao() {
+        boolean veiculoDisponivel = entidade != null
+                && entidade.getEstadoAtual() == EstadoAtualVeiculo.DISPONIVEL;
+        boolean veiculoEmManutencao = entidade != null
+                && entidade.getEstadoAtual() == EstadoAtualVeiculo.EM_MANUTENCAO;
+
+        botaoEnviarManutencao.setEnabled(veiculoDisponivel);
+        botaoRetornarManutencao.setEnabled(veiculoEmManutencao);
+    }
+
+    private void executarOperacaoManutencao(boolean enviar) {
+        if (entidade == null) {
+            return;
+        }
+
+        try {
+            Administrador administrador = selecionarAdministrador();
+            if (administrador == null) {
+                return;
+            }
+
+            ManutensivelService servico = new ManutensivelService();
+            if (enviar) {
+                servico.enviarParaManutencao(entidade, administrador);
+            } else {
+                servico.retornarManutencao(entidade, administrador);
+            }
+
+            carregarEntidade(entidade);
+            notificarAlteracao();
+        } catch (IOException | VeiculoEmUsoException | VeiculoNaoEmManutencaoException | IllegalStateException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(),
+                    enviar ? "Não foi possível enviar para manutenção" : "Não foi possível retornar da manutenção",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private Administrador selecionarAdministrador() throws IOException {
+        List<Administrador> administradores = new ArrayList<>();
+        for (Usuario usuario : UsuarioRepository.getInstance().selectAll()) {
+            if (usuario instanceof Administrador) {
+                administradores.add((Administrador) usuario);
+            }
+        }
+        if (administradores.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Cadastre um administrador antes de registrar a operação.",
+                    "Administrador não encontrado", JOptionPane.WARNING_MESSAGE);
+            return null;
+        }
+
+        Map<String, Administrador> administradoresPorRotulo = new LinkedHashMap<>();
+        for (Administrador administrador : administradores) {
+            String rotulo = administrador.getCodigo() + " - " + administrador.getNome();
+            administradoresPorRotulo.put(rotulo, administrador);
+        }
+
+        String selecionado = (String) JOptionPane.showInputDialog(this,
+                "Selecione o administrador responsável pela operação:",
+                "Administrador responsável", JOptionPane.QUESTION_MESSAGE,
+                null, administradoresPorRotulo.keySet().toArray(), null);
+        return selecionado == null ? null : administradoresPorRotulo.get(selecionado);
     }
 
     private String criarRotuloEstacao(Estacao estacao) {

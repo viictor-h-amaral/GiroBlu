@@ -23,6 +23,7 @@ import repository.repositories.EstacaoRepository;
 import repository.repositories.UsuarioRepository;
 import repository.repositories.VeiculoRepository;
 import repository.repositories.ViagemRepository;
+import service.ViagemService;
 import view.framework.components.form.FormButton;
 import view.framework.components.form.FormComboBox;
 import view.framework.components.form.FormNumberField;
@@ -35,7 +36,7 @@ public class ViagemFormulario extends Formulario<Viagem> {
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private static final NumberFormat FORMATO_MOEDA = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR"));
 
-    private final ViagemRepository viagemRepository;
+    private final ViagemService viagemService;
     private final Map<String, Cliente> clientesPorRotulo = new LinkedHashMap<>();
     private final Map<String, Veiculo> veiculosPorRotulo = new LinkedHashMap<>();
     private final Map<String, Estacao> estacoesPorRotulo = new LinkedHashMap<>();
@@ -56,12 +57,29 @@ public class ViagemFormulario extends Formulario<Viagem> {
 
     public ViagemFormulario() throws IOException {
         super("VIAGEM", ViagemRepository.getInstance(), false);
-        this.viagemRepository = ViagemRepository.getInstance();
+        this.viagemService = new ViagemService();
 
         carregarOpcoesParaNovaViagem();
         configurarCampos();
         configurarComandos();
         carregarEntidade(null);
+    }
+
+    @Override
+    protected void salvarEntidade() {
+        try {
+            if (entidade == null) {
+                var novaEntidade = criarEntidade();
+                carregarEntidade(novaEntidade);
+            } else {
+                aplicarCamposNaEntidade();
+                atualizar(entidade);
+            }
+        } catch (Exception e) {
+            mostrarErro("Erro ao salvar o registro.", e);
+            return;
+        }
+        notificarAlteracao();
     }
 
     @Override
@@ -74,7 +92,7 @@ public class ViagemFormulario extends Formulario<Viagem> {
         if (veiculo == null) {
             throw new IllegalStateException("Selecione um veículo disponível em uma estação.");
         }
-        return Viagem.criarViagem(cliente, veiculo);
+        return viagemService.iniciarViagem(cliente, veiculo);
     }
 
     @Override
@@ -206,7 +224,7 @@ public class ViagemFormulario extends Formulario<Viagem> {
         }
 
         try {
-            viagemRepository.finalizarViagem(entidade, estacaoRetorno);
+            viagemService.finalizarViagem(entidade, estacaoRetorno);
             carregarEntidade(entidade);
             notificarAlteracao();
         } catch (IOException | ProblemaViagemException | EstacaoLotadaException
